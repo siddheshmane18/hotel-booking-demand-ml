@@ -1,0 +1,251 @@
+{
+  "summary_statistics": {
+    "lead_time": {
+      "mean": 103.88,
+      "std": 106.87,
+      "median": 69.0,
+      "iqr": 142.0,
+      "min": 0.0,
+      "max": 737.0
+    },
+    "adr": {
+      "mean": 101.78,
+      "std": 51.01,
+      "median": 94.5,
+      "iqr": 56.71,
+      "min": -6.38,
+      "max": 5400.0
+    },
+    "stays_in_weekend_nights": {
+      "mean": 0.93,
+      "std": 1.0,
+      "median": 1.0,
+      "iqr": 2.0,
+      "min": 0.0,
+      "max": 19.0
+    },
+    "stays_in_week_nights": {
+      "mean": 2.5,
+      "std": 1.91,
+      "median": 2.0,
+      "iqr": 2.0,
+      "min": 0.0,
+      "max": 50.0
+    },
+    "adults": {
+      "mean": 1.86,
+      "std": 0.58,
+      "median": 2.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 55.0
+    },
+    "children": {
+      "mean": 0.1,
+      "std": 0.4,
+      "median": 0.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 10.0
+    }
+  },
+  "cancellation_proportions": {
+    "hotel": [
+      {
+        "hotel": "City Hotel",
+        "total_count": 63585,
+        "cancellation_rate": 0.4156
+      },
+      {
+        "hotel": "Resort Hotel",
+        "total_count": 31927,
+        "cancellation_rate": 0.2805
+      }
+    ],
+    "market_segment": [
+      {
+        "market_segment": "Aviation",
+        "total_count": 192,
+        "cancellation_rate": 0.224
+      },
+      {
+        "market_segment": "Complementary",
+        "total_count": 603,
+        "cancellation_rate": 0.136
+      },
+      {
+        "market_segment": "Corporate",
+        "total_count": 4224,
+        "cancellation_rate": 0.1873
+      },
+      {
+        "market_segment": "Direct",
+        "total_count": 9977,
+        "cancellation_rate": 0.1538
+      },
+      {
+        "market_segment": "Groups",
+        "total_count": 15930,
+        "cancellation_rate": 0.6106
+      },
+      {
+        "market_segment": "Offline TA/TO",
+        "total_count": 19370,
+        "cancellation_rate": 0.3427
+      },
+      {
+        "market_segment": "Online TA",
+        "total_count": 45214,
+        "cancellation_rate": 0.3663
+      },
+      {
+        "market_segment": "Undefined",
+        "total_count": 2,
+        "cancellation_rate": 1.0
+      }
+    ],
+    "distribution_channel": [
+      {
+        "distribution_channel": "Corporate",
+        "total_count": 5315,
+        "cancellation_rate": 0.2228
+      },
+      {
+        "distribution_channel": "Direct",
+        "total_count": 11610,
+        "cancellation_rate": 0.1751
+      },
+      {
+        "distribution_channel": "GDS",
+        "total_count": 156,
+        "cancellation_rate": 0.1795
+      },
+      {
+        "distribution_channel": "TA/TO",
+        "total_count": 78427,
+        "cancellation_rate": 0.4097
+      },
+      {
+        "distribution_channel": "Undefined",
+        "total_count": 4,
+        "cancellation_rate": 1.0
+      }
+    ],
+    "deposit_type": [
+      {
+        "deposit_type": "No Deposit",
+        "total_count": 83662,
+        "cancellation_rate": 0.2833
+      },
+      {
+        "deposit_type": "Non Refund",
+        "total_count": 11717,
+        "cancellation_rate": 0.9938
+      },
+      {
+        "deposit_type": "Refundable",
+        "total_count": 133,
+        "cancellation_rate": 0.2256
+      }
+    ],
+    "customer_type": [
+      {
+        "customer_type": "Contract",
+        "total_count": 3243,
+        "cancellation_rate": 0.3096
+      },
+      {
+        "customer_type": "Group",
+        "total_count": 442,
+        "cancellation_rate": 0.1041
+      },
+      {
+        "customer_type": "Transient",
+        "total_count": 71610,
+        "cancellation_rate": 0.4077
+      },
+      {
+        "customer_type": "Transient-Party",
+        "total_count": 20217,
+        "cancellation_rate": 0.2541
+      }
+    ]
+  },
+  "observations": [
+    "Lead time is strongly right-skewed with a median of ~69 days and high variance; last-minute bookings (<7 days) and long-horizon bookings (>300 days) require robust non-linear handling.",
+    "Resort Hotel experiences extreme seasonal spikes in July and August (summer peak ADR > $180), whereas City Hotel maintains steadier, less volatile pricing throughout the year (median ~$100-115).",
+    "Online Travel Agents (TA) and Tour Operators generate the vast majority of volume and experience elevated cancellation rates (~37-41%), whereas Direct bookings have significantly lower cancellation rates (~17%).",
+    "Bookings with zero-night stays (same-day transit or meeting rooms) occur in the data; our engineered 'weekend_share' safely treats these as 0.0 without division-by-zero errors.",
+    "Cyclical month encoding (month_sin, month_cos) captures smooth seasonal transitions across the 12-month calendar boundary without introducing artificial step discontinuities between December and January."
+  ],
+  "plots": {
+    "lead_time_histogram": "C:\\Users\\siddh\\Downloads\\AIML_Project_With_Lib\\AIML_Project_With_Lib\\artifacts\\eda_plots\\lead_time_histogram.png",
+    "adr_box_by_hotel": "C:\\Users\\siddh\\Downloads\\AIML_Project_With_Lib\\AIML_Project_With_Lib\\artifacts\\eda_plots\\adr_box_by_hotel.png",
+    "cancellation_rate_by_channel": "C:\\Users\\siddh\\Downloads\\AIML_Project_With_Lib\\AIML_Project_With_Lib\\artifacts\\eda_plots\\cancellation_rate_by_channel.png",
+    "monthly_median_adr_by_hotel": "C:\\Users\\siddh\\Downloads\\AIML_Project_With_Lib\\AIML_Project_With_Lib\\artifacts\\eda_plots\\monthly_median_adr_by_hotel.png",
+    "lead_time_vs_adr_scatter": "C:\\Users\\siddh\\Downloads\\AIML_Project_With_Lib\\AIML_Project_With_Lib\\artifacts\\eda_plots\\lead_time_vs_adr_scatter.png"
+  },
+  "before_after_sample": {
+    "raw": [
+      {
+        "hotel": "Resort Hotel",
+        "lead_time": 342,
+        "stays_in_weekend_nights": 0,
+        "stays_in_week_nights": 0,
+        "adults": 2,
+        "children": 0.0,
+        "babies": 0,
+        "arrival_date_month": "July",
+        "market_segment": "Direct"
+      },
+      {
+        "hotel": "Resort Hotel",
+        "lead_time": 737,
+        "stays_in_weekend_nights": 0,
+        "stays_in_week_nights": 0,
+        "adults": 2,
+        "children": 0.0,
+        "babies": 0,
+        "arrival_date_month": "July",
+        "market_segment": "Direct"
+      },
+      {
+        "hotel": "Resort Hotel",
+        "lead_time": 13,
+        "stays_in_weekend_nights": 0,
+        "stays_in_week_nights": 1,
+        "adults": 1,
+        "children": 0.0,
+        "babies": 0,
+        "arrival_date_month": "July",
+        "market_segment": "Corporate"
+      }
+    ],
+    "engineered": [
+      {
+        "total_nights": 0,
+        "weekend_share": 0.0,
+        "party_size": 2.0,
+        "has_children": 0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388
+      },
+      {
+        "total_nights": 0,
+        "weekend_share": 0.0,
+        "party_size": 2.0,
+        "has_children": 0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388
+      },
+      {
+        "total_nights": 1,
+        "weekend_share": 0.0,
+        "party_size": 1.0,
+        "has_children": 0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388
+      }
+    ]
+  }
+}

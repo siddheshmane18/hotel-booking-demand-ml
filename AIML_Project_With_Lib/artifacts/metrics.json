@@ -1,0 +1,754 @@
+{
+  "metadata": {
+    "project_name": "Hotel Booking Demand ML System",
+    "model_version": "1.0.0",
+    "trained_at": "2026-11-27T01:07:48.879113",
+    "random_seed": 42,
+    "dataset_fingerprint_sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+    "total_execution_time_sec": 86.36,
+    "environment": {
+      "python_version": "3.12.10",
+      "platform": "win32"
+    }
+  },
+  "validation_report": {
+    "dataset_fingerprint_sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+    "row_count": 119390,
+    "column_count": 33,
+    "columns": [
+      "hotel",
+      "is_canceled",
+      "lead_time",
+      "arrival_date_year",
+      "arrival_date_month",
+      "arrival_date_week_number",
+      "arrival_date_day_of_month",
+      "stays_in_weekend_nights",
+      "stays_in_week_nights",
+      "adults",
+      "children",
+      "babies",
+      "meal",
+      "country",
+      "market_segment",
+      "distribution_channel",
+      "is_repeated_guest",
+      "previous_cancellations",
+      "previous_bookings_not_canceled",
+      "reserved_room_type",
+      "assigned_room_type",
+      "booking_changes",
+      "deposit_type",
+      "agent",
+      "company",
+      "days_in_waiting_list",
+      "customer_type",
+      "adr",
+      "required_car_parking_spaces",
+      "total_of_special_requests",
+      "reservation_status",
+      "reservation_status_date",
+      "stable_row_id"
+    ],
+    "data_types": {
+      "hotel": "object",
+      "is_canceled": "int64",
+      "lead_time": "int64",
+      "arrival_date_year": "int64",
+      "arrival_date_month": "object",
+      "arrival_date_week_number": "int64",
+      "arrival_date_day_of_month": "int64",
+      "stays_in_weekend_nights": "int64",
+      "stays_in_week_nights": "int64",
+      "adults": "int64",
+      "children": "float64",
+      "babies": "int64",
+      "meal": "object",
+      "country": "object",
+      "market_segment": "object",
+      "distribution_channel": "object",
+      "is_repeated_guest": "int64",
+      "previous_cancellations": "int64",
+      "previous_bookings_not_canceled": "int64",
+      "reserved_room_type": "object",
+      "assigned_room_type": "object",
+      "booking_changes": "int64",
+      "deposit_type": "object",
+      "agent": "float64",
+      "company": "float64",
+      "days_in_waiting_list": "int64",
+      "customer_type": "object",
+      "adr": "float64",
+      "required_car_parking_spaces": "int64",
+      "total_of_special_requests": "int64",
+      "reservation_status": "object",
+      "reservation_status_date": "object",
+      "stable_row_id": "int64"
+    },
+    "missing_values": {
+      "children": 4,
+      "country": 488,
+      "agent": 16340,
+      "company": 112593
+    },
+    "cancellation_distribution": {
+      "0": 75166,
+      "1": 44224
+    },
+    "cancellation_rate": 0.37041628277075134,
+    "hotel_distribution": {
+      "City Hotel": 79330,
+      "Resort Hotel": 40060
+    },
+    "duplicate_rows_count": 31994,
+    "duplicate_rows_explanation": "Duplicate-looking rows represent genuine identical bookings typical in hospitality (e.g., group bookings, block reservations, or multi-room family reservations). Because each row has independent booking lifecycle outcomes and preserving actual demand volume is critical for realistic rate and cancellation modeling, they are analyzed and retained with unique stable row IDs.",
+    "adr_summary": {
+      "min": -6.38,
+      "max": 5400.0,
+      "zero_adr_count": 1959,
+      "negative_adr_count": 1,
+      "extreme_outlier_adr_count": 1,
+      "handling": "ADR < 0 is an erroneous accounting adjustment and is excluded from the regression task. Extreme outliers (ADR > 1000, e.g. single 5400 anomaly) are excluded from regression. Valid 0.0 ADR bookings (e.g. complimentary, loyalty reward stays) are strictly preserved."
+    },
+    "invalid_ranges": {
+      "zero_guests_count": 180,
+      "negative_stays_count": 0
+    },
+    "two_hotel_scope": {
+      "Resort Hotel": "H1: Resort Hotel located in the Algarve region, Portugal (vacation/leisure).",
+      "City Hotel": "H2: City Hotel located in Lisbon, Portugal (business, corporate, and city travel).",
+      "observation": "City Hotel has higher booking volume and higher cancellation rates; Resort Hotel has longer stays and higher summer ADR seasonality."
+    },
+    "row_representation": "One row represents a single booking reservation due to arrive between July 1, 2015 and August 31, 2017."
+  },
+  "eda_summary": {
+    "lead_time": {
+      "mean": 103.88,
+      "std": 106.87,
+      "median": 69.0,
+      "iqr": 142.0,
+      "min": 0.0,
+      "max": 737.0
+    },
+    "adr": {
+      "mean": 101.78,
+      "std": 51.01,
+      "median": 94.5,
+      "iqr": 56.71,
+      "min": -6.38,
+      "max": 5400.0
+    },
+    "stays_in_weekend_nights": {
+      "mean": 0.93,
+      "std": 1.0,
+      "median": 1.0,
+      "iqr": 2.0,
+      "min": 0.0,
+      "max": 19.0
+    },
+    "stays_in_week_nights": {
+      "mean": 2.5,
+      "std": 1.91,
+      "median": 2.0,
+      "iqr": 2.0,
+      "min": 0.0,
+      "max": 50.0
+    },
+    "adults": {
+      "mean": 1.86,
+      "std": 0.58,
+      "median": 2.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 55.0
+    },
+    "children": {
+      "mean": 0.1,
+      "std": 0.4,
+      "median": 0.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 10.0
+    }
+  },
+  "cancellation_proportions": {
+    "hotel": [
+      {
+        "hotel": "City Hotel",
+        "total_count": 63585,
+        "cancellation_rate": 0.4156
+      },
+      {
+        "hotel": "Resort Hotel",
+        "total_count": 31927,
+        "cancellation_rate": 0.2805
+      }
+    ],
+    "market_segment": [
+      {
+        "market_segment": "Aviation",
+        "total_count": 192,
+        "cancellation_rate": 0.224
+      },
+      {
+        "market_segment": "Complementary",
+        "total_count": 603,
+        "cancellation_rate": 0.136
+      },
+      {
+        "market_segment": "Corporate",
+        "total_count": 4224,
+        "cancellation_rate": 0.1873
+      },
+      {
+        "market_segment": "Direct",
+        "total_count": 9977,
+        "cancellation_rate": 0.1538
+      },
+      {
+        "market_segment": "Groups",
+        "total_count": 15930,
+        "cancellation_rate": 0.6106
+      },
+      {
+        "market_segment": "Offline TA/TO",
+        "total_count": 19370,
+        "cancellation_rate": 0.3427
+      },
+      {
+        "market_segment": "Online TA",
+        "total_count": 45214,
+        "cancellation_rate": 0.3663
+      },
+      {
+        "market_segment": "Undefined",
+        "total_count": 2,
+        "cancellation_rate": 1.0
+      }
+    ],
+    "distribution_channel": [
+      {
+        "distribution_channel": "Corporate",
+        "total_count": 5315,
+        "cancellation_rate": 0.2228
+      },
+      {
+        "distribution_channel": "Direct",
+        "total_count": 11610,
+        "cancellation_rate": 0.1751
+      },
+      {
+        "distribution_channel": "GDS",
+        "total_count": 156,
+        "cancellation_rate": 0.1795
+      },
+      {
+        "distribution_channel": "TA/TO",
+        "total_count": 78427,
+        "cancellation_rate": 0.4097
+      },
+      {
+        "distribution_channel": "Undefined",
+        "total_count": 4,
+        "cancellation_rate": 1.0
+      }
+    ],
+    "deposit_type": [
+      {
+        "deposit_type": "No Deposit",
+        "total_count": 83662,
+        "cancellation_rate": 0.2833
+      },
+      {
+        "deposit_type": "Non Refund",
+        "total_count": 11717,
+        "cancellation_rate": 0.9938
+      },
+      {
+        "deposit_type": "Refundable",
+        "total_count": 133,
+        "cancellation_rate": 0.2256
+      }
+    ],
+    "customer_type": [
+      {
+        "customer_type": "Contract",
+        "total_count": 3243,
+        "cancellation_rate": 0.3096
+      },
+      {
+        "customer_type": "Group",
+        "total_count": 442,
+        "cancellation_rate": 0.1041
+      },
+      {
+        "customer_type": "Transient",
+        "total_count": 71610,
+        "cancellation_rate": 0.4077
+      },
+      {
+        "customer_type": "Transient-Party",
+        "total_count": 20217,
+        "cancellation_rate": 0.2541
+      }
+    ]
+  },
+  "eda_observations": [
+    "Lead time is strongly right-skewed with a median of ~69 days and high variance; last-minute bookings (<7 days) and long-horizon bookings (>300 days) require robust non-linear handling.",
+    "Resort Hotel experiences extreme seasonal spikes in July and August (summer peak ADR > $180), whereas City Hotel maintains steadier, less volatile pricing throughout the year (median ~$100-115).",
+    "Online Travel Agents (TA) and Tour Operators generate the vast majority of volume and experience elevated cancellation rates (~37-41%), whereas Direct bookings have significantly lower cancellation rates (~17%).",
+    "Bookings with zero-night stays (same-day transit or meeting rooms) occur in the data; our engineered 'weekend_share' safely treats these as 0.0 without division-by-zero errors.",
+    "Cyclical month encoding (month_sin, month_cos) captures smooth seasonal transitions across the 12-month calendar boundary without introducing artificial step discontinuities between December and January."
+  ],
+  "models": {
+    "adr_median_baseline": {
+      "model_name": "Median Baseline",
+      "task": "regression",
+      "training_row_count": 95510,
+      "chosen_parameters": {
+        "strategy": "median"
+      },
+      "cv_mae_mean": 35.72564129410533,
+      "cv_mae_std": 0.15908001227097662,
+      "holdout_metrics": {
+        "mae": 35.80507831476673,
+        "rmse": 48.91903072851819,
+        "r2": -0.022446262603469158
+      },
+      "training_time_sec": 0.4298,
+      "prediction_latency_ms": 10.201,
+      "description": "Predicts training-set median ADR ($94.00) for all bookings.",
+      "strengths": "Trivial computational cost; immune to outliers.",
+      "limitations": "Zero explanatory or predictive discrimination (R\u00b2 = ~0)."
+    },
+    "simple_linear_regression": {
+      "model_name": "Simple Linear Regression (lead_time only)",
+      "task": "regression",
+      "features_used": [
+        "lead_time"
+      ],
+      "training_row_count": 95510,
+      "chosen_parameters": {
+        "fit_intercept": true,
+        "tuning_grid": "None (Closed-form OLS analytical solution)"
+      },
+      "no_tuning_grid_explanation": "Ordinary Least Squares (OLS) has an exact, closed-form analytical solution: beta = (X^T X)^(-1) X^T y. Because there is no regularization penalty (lambda/C), there are no continuous hyperparameters to tune.",
+      "cv_mae_mean": 36.20041286462633,
+      "cv_mae_std": 0.2090673884761153,
+      "holdout_metrics": {
+        "mae": 36.24960217224022,
+        "rmse": 48.2533932467858,
+        "r2": 0.0051891281799612
+      },
+      "training_time_sec": 0.1814,
+      "prediction_latency_ms": 5.09,
+      "strengths": "Highly interpretable; single-coefficient slope relating lead time to rate.",
+      "limitations": "Underfits heavily because ADR depends strongly on room type, seasonality, and party size."
+    },
+    "multiple_linear_regression": {
+      "model_name": "Multiple Linear Regression",
+      "task": "regression",
+      "features_used": "All allowlisted features (numeric + one-hot categoricals + binary flag)",
+      "training_row_count": 95510,
+      "chosen_parameters": {
+        "fit_intercept": true,
+        "tuning_grid": "None (Closed-form OLS analytical solution)"
+      },
+      "no_tuning_grid_explanation": "Standard Multiple Linear Regression minimizes the unregularized residual sum of squares via the normal equations or singular value decomposition (SVD). Since there is no hyperparameter controlling model complexity, it does not require a tuning search grid.",
+      "cv_mae_mean": 23.44983214309256,
+      "cv_mae_std": 0.12183417412763514,
+      "holdout_metrics": {
+        "mae": 23.529582928586702,
+        "rmse": 32.76569930081225,
+        "r2": 0.5413053365103352
+      },
+      "training_time_sec": 0.316,
+      "prediction_latency_ms": 6.007,
+      "strengths": "Fast training; accounts for additive contributions of season, room type, and party size.",
+      "limitations": "Cannot capture non-linear interactions or quadratic seasonal surges without explicit basis expansions."
+    },
+    "polynomial_regression": {
+      "model_name": "Polynomial Regression (Degree 3)",
+      "task": "regression",
+      "features_used": "Polynomial terms (deg 2 & 3) on continuous numeric features, kept one-hot & binary separate",
+      "training_row_count": 95510,
+      "degree_comparison": {
+        "2": {
+          "mean_mae": 22.644440655989875,
+          "std_mae": 0.1370849177461638
+        },
+        "3": {
+          "mean_mae": 22.10195737914921,
+          "std_mae": 0.12373953235665842
+        }
+      },
+      "chosen_parameters": {
+        "degree": 3,
+        "include_bias": false,
+        "selection_metric": "mean_cv_mae"
+      },
+      "cv_mae_mean": 22.10195737914921,
+      "cv_mae_std": 0.12373953235665842,
+      "holdout_metrics": {
+        "mae": 22.081097644627004,
+        "rmse": 31.66416881418704,
+        "r2": 0.5716280853506536
+      },
+      "training_time_sec": 1.1052,
+      "prediction_latency_ms": 6.117,
+      "strengths": "Captures non-linear curves in lead time and seasonal trigonometric interactions without blowing up dimensionality.",
+      "limitations": "High degree polynomials can oscillate at distribution boundaries (Runge phenomenon); degree 2 is preferred for stability."
+    },
+    "cancellation_majority_baseline": {
+      "model_name": "Majority Class Baseline",
+      "task": "classification",
+      "training_row_count": 95512,
+      "chosen_parameters": {
+        "strategy": "most_frequent"
+      },
+      "cv_mean_ap": 0.3704,
+      "cv_std_ap": 0.0,
+      "holdout_metrics": {
+        "accuracy": 0.6296,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "average_precision": 0.3704,
+        "confusion_matrix": [
+          [
+            15033,
+            0
+          ],
+          [
+            8845,
+            0
+          ]
+        ]
+      },
+      "training_time_sec": 0.2405,
+      "prediction_latency_ms": 7.268,
+      "strengths": "Zero inference latency; requires no feature inputs.",
+      "limitations": "Completely incapable of identifying actual cancellations (recall = 0.0)."
+    },
+    "logistic_regression": {
+      "model_name": "Logistic Regression",
+      "task": "classification",
+      "training_row_count": 95512,
+      "chosen_parameters": {
+        "C": 10.0
+      },
+      "cv_mean_ap": 0.6078,
+      "cv_std_ap": 0.002,
+      "holdout_metrics": {
+        "accuracy": 0.6866,
+        "precision": 0.635,
+        "recall": 0.3618,
+        "f1": 0.461,
+        "roc_auc": 0.7161,
+        "average_precision": 0.6088,
+        "confusion_matrix": [
+          [
+            13194,
+            1839
+          ],
+          [
+            5645,
+            3200
+          ]
+        ]
+      },
+      "training_time_sec": 0.8632,
+      "prediction_latency_ms": 6.759,
+      "strengths": "Fast, well-calibrated class probabilities via sigmoid log-odds; easy coefficient interpretability.",
+      "limitations": "Linear decision boundary cannot model complex non-linear feature interactions without explicit manual engineering."
+    },
+    "knn": {
+      "model_name": "K-Nearest Neighbors (KNN)",
+      "task": "classification",
+      "training_row_count": 30000,
+      "chosen_parameters": {
+        "n_neighbors": 21,
+        "weights": "distance"
+      },
+      "cv_mean_ap": 0.7478,
+      "cv_std_ap": 0.0041,
+      "holdout_metrics": {
+        "accuracy": 0.7648,
+        "precision": 0.7241,
+        "recall": 0.5897,
+        "f1": 0.65,
+        "roc_auc": 0.8171,
+        "average_precision": 0.7656,
+        "confusion_matrix": [
+          [
+            13046,
+            1987
+          ],
+          [
+            3629,
+            5216
+          ]
+        ]
+      },
+      "training_time_sec": 0.1139,
+      "prediction_latency_ms": 12.338,
+      "strengths": "Non-parametric; naturally forms flexible local decision boundaries without assumptions.",
+      "limitations": "High computational complexity during inference: O(N * d) distance calculations per query; memory-intensive.",
+      "scaling_considerations": "Standard KNN stores all training vectors in memory and computes Euclidean distances to every point at query time. For production deployment with millions of reservations, indexing with Approximate Nearest Neighbors (ANN) such as HNSW or FAISS, or spatial trees (KDTree/BallTree) with dimensional reduction (PCA), is required."
+    },
+    "gaussian_nb": {
+      "model_name": "Gaussian Naive Bayes",
+      "task": "classification",
+      "training_row_count": 95512,
+      "chosen_parameters": {
+        "var_smoothing": 0.1
+      },
+      "cv_mean_ap": 0.5831,
+      "cv_std_ap": 0.0022,
+      "holdout_metrics": {
+        "accuracy": 0.6058,
+        "precision": 0.479,
+        "recall": 0.7326,
+        "f1": 0.5793,
+        "roc_auc": 0.6962,
+        "average_precision": 0.5843,
+        "confusion_matrix": [
+          [
+            7986,
+            7047
+          ],
+          [
+            2365,
+            6480
+          ]
+        ]
+      },
+      "training_time_sec": 0.2567,
+      "prediction_latency_ms": 6.712,
+      "strengths": "Extremely fast O(d) training and inference; requires minimal memory footprint.",
+      "limitations": "Underlying assumption of conditional feature independence rarely holds in booking data.",
+      "gaussian_assumption_discussion": "Gaussian Naive Bayes models continuous features via bell-curve normal distributions: P(x_i | y) ~ N(mu, sigma^2). Applying this Gaussian assumption to binary flags (has_children) and one-hot indicator columns is theoretically misspecified, as Bernoulli/multinomial distributions are discrete (taking values strictly in {0, 1}). The artificial variance smoothing (var_smoothing) prevents zero-variance singularities but leaves posterior probabilities uncalibrated."
+    },
+    "decision_tree": {
+      "model_name": "Decision Tree Classifier",
+      "task": "classification",
+      "training_row_count": 95512,
+      "chosen_parameters": {
+        "max_depth": 15,
+        "min_samples_leaf": 50
+      },
+      "cv_mean_ap": 0.7391,
+      "cv_std_ap": 0.003,
+      "holdout_metrics": {
+        "accuracy": 0.7484,
+        "precision": 0.7389,
+        "recall": 0.496,
+        "f1": 0.5936,
+        "roc_auc": 0.8071,
+        "average_precision": 0.7492,
+        "confusion_matrix": [
+          [
+            13483,
+            1550
+          ],
+          [
+            4458,
+            4387
+          ]
+        ]
+      },
+      "training_time_sec": 0.52,
+      "prediction_latency_ms": 9.299,
+      "strengths": "Intuitive rule-based hierarchy; captures non-linear step thresholds and feature interactions automatically.",
+      "limitations": "High variance: small perturbations in training data produce divergent splits; prone to overfitting without depth limits."
+    },
+    "random_forest": {
+      "model_name": "Random Forest Classifier",
+      "task": "classification",
+      "training_row_count": 95512,
+      "chosen_parameters": {
+        "max_depth": 16,
+        "min_samples_leaf": 10,
+        "n_estimators": 100
+      },
+      "documented_n_estimators": 100,
+      "cv_mean_ap": 0.7125,
+      "cv_std_ap": 0.0026,
+      "holdout_metrics": {
+        "accuracy": 0.7594,
+        "precision": 0.8116,
+        "recall": 0.4563,
+        "f1": 0.5842,
+        "roc_auc": 0.8206,
+        "average_precision": 0.7691,
+        "confusion_matrix": [
+          [
+            14096,
+            937
+          ],
+          [
+            4809,
+            4036
+          ]
+        ]
+      },
+      "training_time_sec": 1.5319,
+      "prediction_latency_ms": 23.187,
+      "strengths": "Ensemble bagging drastically reduces variance; delivers top-tier ROC-AUC and average precision.",
+      "limitations": "Larger model footprint on disk (~40MB); slower inference than single linear models."
+    },
+    "linear_svm": {
+      "model_name": "Linear Support Vector Machine (Linear SVM)",
+      "task": "classification",
+      "training_row_count": 95512,
+      "chosen_parameters": {
+        "C": 1.0
+      },
+      "score_type": "decision_score",
+      "cv_mean_ap": 0.6072,
+      "cv_std_ap": 0.002,
+      "holdout_metrics": {
+        "accuracy": 0.6866,
+        "precision": 0.6436,
+        "recall": 0.3448,
+        "f1": 0.4491,
+        "roc_auc": 0.7161,
+        "average_precision": 0.6078,
+        "confusion_matrix": [
+          [
+            13344,
+            1689
+          ],
+          [
+            5795,
+            3050
+          ]
+        ]
+      },
+      "training_time_sec": 0.7378,
+      "prediction_latency_ms": 7.078,
+      "strengths": "Maximizes the geometric margin between classes; highly resilient to high-dimensional noise.",
+      "limitations": "Outputs signed geometric distance (decision score) rather than calibrated posterior probabilities."
+    },
+    "kmeans_clustering": {
+      "model_name": "K-Means Customer Segmentation",
+      "task": "clustering",
+      "features_used": [
+        "lead_time",
+        "total_nights",
+        "weekend_share",
+        "party_size"
+      ],
+      "training_row_count": 95512,
+      "chosen_parameters": {
+        "n_clusters": 4,
+        "random_state": 42,
+        "silhouette_sample_size": 5000
+      },
+      "k_selection_curve": [
+        {
+          "k": 2,
+          "silhouette_score": 0.2516,
+          "davies_bouldin_score": 1.5777,
+          "inertia": 301007.9
+        },
+        {
+          "k": 3,
+          "silhouette_score": 0.2745,
+          "davies_bouldin_score": 1.4008,
+          "inertia": 245500.9
+        },
+        {
+          "k": 4,
+          "silhouette_score": 0.32,
+          "davies_bouldin_score": 1.1705,
+          "inertia": 201589.63
+        },
+        {
+          "k": 5,
+          "silhouette_score": 0.342,
+          "davies_bouldin_score": 1.0157,
+          "inertia": 169516.62
+        },
+        {
+          "k": 6,
+          "silhouette_score": 0.3231,
+          "davies_bouldin_score": 1.0515,
+          "inertia": 149784.49
+        },
+        {
+          "k": 7,
+          "silhouette_score": 0.3387,
+          "davies_bouldin_score": 0.9898,
+          "inertia": 135485.16
+        },
+        {
+          "k": 8,
+          "silhouette_score": 0.3416,
+          "davies_bouldin_score": 0.8703,
+          "inertia": 121251.09
+        }
+      ],
+      "holdout_metrics": {
+        "silhouette_score": 0.3185,
+        "davies_bouldin_score": 1.1685
+      },
+      "training_time_sec": 0.2493,
+      "prediction_latency_ms": 37.653,
+      "cluster_sizes": {
+        "0": {
+          "count": 18754,
+          "percentage": 19.64
+        },
+        "1": {
+          "count": 41683,
+          "percentage": 43.64
+        },
+        "2": {
+          "count": 19252,
+          "percentage": 20.16
+        },
+        "3": {
+          "count": 15823,
+          "percentage": 16.57
+        }
+      },
+      "cluster_profiles": {
+        "0": {
+          "lead_time": 100.0,
+          "total_nights": 7.0,
+          "weekend_share": 0.29,
+          "party_size": 2.0
+        },
+        "1": {
+          "lead_time": 34.0,
+          "total_nights": 2.0,
+          "weekend_share": 0.0,
+          "party_size": 2.0
+        },
+        "2": {
+          "lead_time": 42.0,
+          "total_nights": 2.0,
+          "weekend_share": 0.67,
+          "party_size": 2.0
+        },
+        "3": {
+          "lead_time": 276.0,
+          "total_nights": 3.0,
+          "weekend_share": 0.17,
+          "party_size": 2.0
+        }
+      },
+      "cluster_names": {
+        "0": "Short-Lead Transient Corporate",
+        "1": "Short-Lead Transient Corporate",
+        "2": "Weekend Leisure Getaways",
+        "3": "Advance Long-Lead Planners"
+      },
+      "visualization_path": "C:\\Users\\siddh\\Downloads\\AIML_Project_With_Lib\\AIML_Project_With_Lib\\artifacts\\eda_plots\\booking_segments_2d.png",
+      "strengths": "Simple geometric partitioning; rapid cluster assignment via nearest centroid.",
+      "limitations": "Assumes spherical clusters of equal variance; sensitive to distance scale."
+    }
+  }
+}
